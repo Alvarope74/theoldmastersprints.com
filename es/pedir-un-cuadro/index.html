@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="p:domain_verify" content="97dfe6fefdb6301fcfa0754aa0017752">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com https://js.hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data: https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com https://js.hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://tomp-tienda.alvarope.workers.dev https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data: https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
 form.pedido{max-width:640px;font:16px/1.5 system-ui,sans-serif}
@@ -17,6 +17,8 @@ form.pedido .ayuda{font-size:13px;color:var(--suave);margin:4px 0 0}
 form.pedido button{background:var(--tinta);color:#fff;border:0;border-radius:4px;padding:13px 26px;font:600 16px system-ui,sans-serif;cursor:pointer;margin-top:18px}
 .oculto{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 </style>
+<meta name="tomp-api" content="https://tomp-tienda.alvarope.workers.dev">
+<script src="/assets/tienda.js" defer></script>
 <title>Pide un cuadro que no está en la tienda | TheOldMastersPrints</title>
 <meta name="description" content="¿Buscas una obra concreta o quieres tu propia imagen en lámina o lienzo? Cuéntanos qué necesitas y te respondemos por correo.">
 <link rel="canonical" href="https://theoldmastersprints.com/es/pedir-un-cuadro/">
@@ -34,12 +36,12 @@ form.pedido button{background:var(--tinta);color:#fff;border:0;border-radius:4px
 <meta property="og:url" content="https://theoldmastersprints.com/es/pedir-un-cuadro/">
 <meta property="og:image" content="https://theoldmastersprints.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://theoldmastersprints.com/#org", "name": "TheOldMastersPrints", "url": "https://theoldmastersprints.com/", "logo": "https://theoldmastersprints.com/logo.png", "sameAs": ["https://www.etsy.com/shop/TheOldMastersPrints", "https://www.pinterest.es/alvarop2554/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://theoldmastersprints.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Pide un cuadro que no está en la tienda"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://theoldmastersprints.com/#org", "name": "TheOldMastersPrints", "url": "https://theoldmastersprints.com/", "logo": "https://theoldmastersprints.com/logo.png", "sameAs": ["https://www.pinterest.es/alvarop2554/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://theoldmastersprints.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Pide un cuadro que no está en la tienda"}]}]}</script>
 </head>
 <body>
 <header class="sitio"><div class="in">
 <a class="marca" href="/es/"><img src="/logo.png" alt="" width="36" height="36">TheOldMastersPrints</a>
-<nav><a href="/es/obras/">Obras</a><a href="/es/artistas/">Artistas</a><a href="/es/museos/">Museos</a><a href="/es/guias/">Guías</a><a href="/es/preguntas-frecuentes/">Preguntas</a><a href="https://theoldmastersprints.etsy.com">Tienda</a><a class="idioma" href="/en/request-a-painting/" hreflang="en">English</a></nav>
+<nav><a href="/es/obras/">Obras</a><a href="/es/artistas/">Artistas</a><a href="/es/museos/">Museos</a><a href="/es/guias/">Guías</a><a href="/es/preguntas-frecuentes/">Preguntas</a><a href="/es/tienda/">Tienda</a><a class="idioma" href="/en/request-a-painting/" hreflang="en">English</a></nav>
 </div></header>
 <main>
 <div class="migas"><a href="/es/">Inicio</a> › Pide un cuadro que no está en la tienda</div><div class="texto"><h1>Pide un cuadro que no está en la tienda</h1>
@@ -65,8 +67,8 @@ form.pedido button{background:var(--tinta);color:#fff;border:0;border-radius:4px
 <script src="https://web3forms.com/client/script.js" async defer></script></div>
 </main>
 <footer><div class="in">
-<p><strong>TheOldMastersPrints</strong>: reproducciones de cuadros de dominio público, láminas impresas en la UE y lienzos listos para colgar. La venta se realiza en <a href="https://theoldmastersprints.etsy.com">nuestra tienda de Etsy</a>.</p>
-<p><a href="/es/obras/">Todas las obras</a> · <a href="/es/artistas/">Artistas</a> · <a href="/es/museos/">Museos</a> · <a href="/es/guias/">Guías</a> · <a href="/es/preguntas-frecuentes/">Preguntas frecuentes</a> · <a href="/es/pedir-un-cuadro/">Pedir un cuadro</a> · <a href="/es/sobre-nosotros/">Sobre nosotros</a> · <a href="/es/politica-editorial/">Política editorial</a> · <a href="/es/aviso-legal/">Aviso legal y privacidad</a> · <a href="https://www.pinterest.es/alvarop2554/">Pinterest</a></p>
+<p><strong>TheOldMastersPrints</strong>: reproducciones de cuadros de dominio público, láminas impresas en la UE y lienzos listos para colgar, con envío gratis a la UE. Compra aquí mismo con envío gratis y pago seguro.</p>
+<p><a href="/es/obras/">Todas las obras</a> · <a href="/es/artistas/">Artistas</a> · <a href="/es/museos/">Museos</a> · <a href="/es/guias/">Guías</a> · <a href="/es/preguntas-frecuentes/">Preguntas frecuentes</a> · <a href="/es/pedir-un-cuadro/">Pedir un cuadro</a> · <a href="/es/sobre-nosotros/">Sobre nosotros</a> · <a href="/es/politica-editorial/">Política editorial</a> · <a href="/es/aviso-legal/">Aviso legal y privacidad</a> · <a href="/es/condiciones-de-venta/">Condiciones de venta</a> · <a href="https://www.pinterest.es/alvarop2554/">Pinterest</a></p>
 <p>Las imágenes de las obras son de dominio público. Datos de las obras: Wikidata (CC0) y fuentes de cada museo.</p>
 </div></footer>
 </body>

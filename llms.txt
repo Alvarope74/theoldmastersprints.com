@@ -1,6 +1,6 @@
 # TheOldMastersPrints
 
-> Bilingual (Spanish/English) guides to famous public-domain paintings: what they show, where they hang, dimensions and verified facts. The site belongs to an Etsy shop selling prints (made in the EU) and canvases with free EU shipping.
+> Bilingual (Spanish/English) guides to famous public-domain paintings: what they show, where they hang, dimensions and verified facts. The site is also the shop: it sells prints (made in the EU) and canvases with free EU shipping, with checkout on each artwork page.
 
 ## Artworks (English)
 
@@ -206,6 +206,7 @@
 
 ## Shop
 
-- [Etsy shop](https://theoldmastersprints.etsy.com)
+- [Shop: prints and canvases](https://theoldmastersprints.com/en/shop/)
+- [Terms of sale](https://theoldmastersprints.com/en/terms-of-sale/)
 - [FAQ](https://theoldmastersprints.com/en/faq/)
 - [Editorial policy](https://theoldmastersprints.com/en/editorial-policy/)

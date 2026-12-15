@@ -1,0 +1,229 @@
+// TheOldMastersPrints cart and checkout. The cart lives only in this browser (localStorage);
+// prices shown here are for display: the checkout Worker re-prices everything from the catalogue.
+(() => {
+  const API = document.querySelector('meta[name="tomp-api"]')?.content;
+  if (!API) return;
+  const lang = document.documentElement.lang === "en" ? "en" : "es";
+  const T = {
+    es: { carrito: "Carrito", vacio: "Tu carrito está vacío.", total: "Total", pagar: "Pagar", quitar: "Quitar",
+      cerrar: "Cerrar", anadido: "Añadido al carrito.", ver: "Ver carrito", cargando: "Abriendo el pago seguro…",
+      error: "No se ha podido iniciar el pago. Inténtalo de nuevo en unos minutos.",
+      retirada: "Uno de los tamaños ya no está disponible y lo hemos quitado del carrito. Revísalo y vuelve a pagar.",
+      agotado: "Este tamaño ya no está disponible. Recarga la página para ver los actuales.",
+      envio: "Envío gratis a la UE · IVA incluido", tipo: { poster: "Lámina", canvas: "Lienzo" }, menos: "Uno menos", mas: "Uno más" },
+    en: { carrito: "Cart", vacio: "Your cart is empty.", total: "Total", pagar: "Checkout", quitar: "Remove",
+      cerrar: "Close", anadido: "Added to cart.", ver: "View cart", cargando: "Opening secure checkout…",
+      error: "Checkout could not be started. Please try again in a few minutes.",
+      retirada: "One of the sizes is no longer available and was removed from your cart. Please check it and try again.",
+      agotado: "This size is no longer available. Reload the page to see the current ones.",
+      envio: "Free EU shipping · VAT included", tipo: { poster: "Print", canvas: "Canvas" }, menos: "One fewer", mas: "One more" },
+  }[lang];
+  const CLAVE = "tomp-carrito";
+  const fmt = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-IE", { style: "currency", currency: "EUR" });
+  const euros = (c) => fmt.format(c / 100);
+  const leer = () => {
+    try { const c = JSON.parse(localStorage.getItem(CLAVE) || "[]"); return Array.isArray(c) ? c : []; } catch { return []; }
+  };
+  const guardar = (c) => { localStorage.setItem(CLAVE, JSON.stringify(c.slice(0, 20))); contador(); };
+  const igual = (a, b) => a.obra === b.obra && a.tipo === b.tipo && a.v === b.v;
+
+  if (document.querySelector("[data-vaciar-carrito]")) localStorage.removeItem(CLAVE);
+
+  // ---- cookieless statistics: one beacon per page view and per shop action (see the privacy notice)
+  const obraPagina = document.querySelector("form.compra")?.dataset.obra;
+  const utm = new URLSearchParams(location.search).get("utm_source") || "";
+  function baliza(t, o = obraPagina) {
+    try {
+      const datos = JSON.stringify({ t, r: location.pathname, o, l: lang, ref: t === "vista" ? document.referrer : "", u: utm });
+      navigator.sendBeacon?.(`${API}/e`, new Blob([datos], { type: "text/plain" }));
+    } catch { /* statistics never get in the way */ }
+  }
+  baliza("vista");
+
+  // ---- favourites (this browser only)
+  const FAV = "tomp-favoritos";
+  const favoritos = () => { try { const f = JSON.parse(localStorage.getItem(FAV) || "[]"); return Array.isArray(f) ? f : []; } catch { return []; } };
+  const guardarFav = (f) => { localStorage.setItem(FAV, JSON.stringify(f.slice(0, 200))); contadorFav(); };
+
+  async function pagar(lineas, boton, msg) {
+    boton.disabled = true;
+    msg.textContent = T.cargando;
+    try {
+      const r = await fetch(`${API}/checkout`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lang, volver: location.pathname, lineas: lineas.map(({ obra, tipo, v, n }) => ({ obra, tipo, v, n })) }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.url) { location.href = d.url; return; }
+      boton.disabled = false;
+      return { status: r.status, linea: d.linea };
+    } catch {
+      boton.disabled = false;
+      msg.textContent = T.error;
+      return { status: 0 };
+    }
+  }
+
+  // ---- buy box on artwork pages
+  for (const caja of document.querySelectorAll("form.compra")) {
+    const sel = caja.querySelector("select");
+    const precio = caja.querySelector("[data-precio-ver]");
+    const msg = caja.querySelector("[data-msg]");
+    const linea = () => {
+      const op = sel.selectedOptions[0];
+      const [tipo, v] = op.value.split(":");
+      return { obra: caja.dataset.obra, tipo, v: Number(v), n: 1, precio: Number(op.dataset.precio), t: op.dataset.t,
+        nombre: caja.dataset.nombre, url: location.pathname, img: caja.dataset.img };
+    };
+    sel.addEventListener("change", () => { precio.textContent = euros(linea().precio); msg.textContent = ""; });
+    caja.addEventListener("submit", (ev) => ev.preventDefault());
+    caja.querySelector('[data-accion="carrito"]').addEventListener("click", () => {
+      const l = linea();
+      const c = leer();
+      const x = c.find((y) => igual(y, l));
+      if (x) x.n = Math.min(10, x.n + 1); else c.push(l);
+      guardar(c);
+      baliza("carrito");
+      msg.innerHTML = "";
+      msg.append(T.anadido + " ");
+      const a = document.createElement("a");
+      a.href = "#"; a.textContent = T.ver;
+      a.addEventListener("click", (e) => { e.preventDefault(); abrir(); });
+      msg.append(a);
+    });
+    caja.querySelector('[data-accion="comprar"]').addEventListener("click", async (ev) => {
+      baliza("comprar");
+      const r = await pagar([linea()], ev.currentTarget, msg);
+      if (r) msg.textContent = r.status === 409 ? T.agotado : T.error;
+    });
+  }
+
+  for (const caja of document.querySelectorAll("form.compra")) {
+    const b = caja.querySelector('[data-accion="fav"]');
+    if (!b) continue;
+    const pintarFav = () => {
+      const si = favoritos().some((x) => x.obra === caja.dataset.obra);
+      b.setAttribute("aria-pressed", String(si));
+      b.textContent = `${si ? "♥" : "♡"} ${si ? b.dataset.si : b.dataset.no}`;
+    };
+    b.addEventListener("click", () => {
+      const f = favoritos();
+      const i = f.findIndex((x) => x.obra === caja.dataset.obra);
+      if (i >= 0) { f.splice(i, 1); baliza("fav_quitar"); }
+      else { f.unshift({ obra: caja.dataset.obra, nombre: caja.dataset.nombre, url: location.pathname, img: caja.dataset.img }); baliza("fav"); }
+      guardarFav(f);
+      pintarFav();
+    });
+    pintarFav();
+  }
+
+  // favourites page
+  const rejillaFav = document.querySelector("[data-favoritos]");
+  function pintarFavoritos() {
+    if (!rejillaFav) return;
+    const f = favoritos();
+    rejillaFav.replaceChildren();
+    if (!f.length) { const p = document.createElement("p"); p.textContent = rejillaFav.dataset.vacio; rejillaFav.append(p); return; }
+    for (const x of f) {
+      const caja = document.createElement("div"); caja.className = "tarjeta-fav";
+      const a = document.createElement("a"); a.className = "tarjeta"; a.href = x.url;
+      const img = document.createElement("img"); img.src = x.img; img.alt = ""; img.width = 600; img.height = 750; img.loading = "lazy";
+      const s = document.createElement("span"); s.textContent = x.nombre;
+      a.append(img, s);
+      const q = boton(rejillaFav.dataset.quitar, null, () => { guardarFav(favoritos().filter((y) => y.obra !== x.obra)); baliza("fav_quitar", x.obra); pintarFavoritos(); });
+      caja.append(a, q);
+      rejillaFav.append(caja);
+    }
+  }
+
+  // ---- cart link in the header and cart dialog
+  const nav = document.querySelector("header.sitio nav");
+  const enlace = document.createElement("a");
+  enlace.href = "#carrito";
+  enlace.className = "carrito-enlace";
+  enlace.addEventListener("click", (e) => { e.preventDefault(); abrir(); });
+  nav?.insertBefore(enlace, nav.querySelector(".idioma"));
+  const enlaceFav = document.createElement("a");
+  enlaceFav.className = "fav-enlace";
+  enlaceFav.href = lang === "es" ? "/es/favoritos/" : "/en/favourites/";
+  nav?.insertBefore(enlaceFav, enlace);
+  function contadorFav() {
+    const n = favoritos().length;
+    enlaceFav.textContent = n ? `♥ ${n}` : "♡";
+    enlaceFav.setAttribute("aria-label", `${lang === "es" ? "Favoritos" : "Favourites"}${n ? ` (${n})` : ""}`);
+  }
+  function contador() {
+    const n = leer().reduce((s, l) => s + l.n, 0);
+    enlace.textContent = n ? `${T.carrito} (${n})` : T.carrito;
+  }
+  contador();
+  contadorFav();
+  pintarFavoritos();
+  window.addEventListener("storage", (e) => { if (e.key === CLAVE) contador(); if (e.key === FAV) { contadorFav(); pintarFavoritos(); } });
+
+  const dlg = document.createElement("dialog");
+  dlg.className = "carrito";
+  dlg.setAttribute("aria-labelledby", "carrito-titulo");
+  document.body.append(dlg);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  function boton(texto, etiqueta, fn, clase = "") {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = texto; b.className = clase;
+    if (etiqueta) b.setAttribute("aria-label", etiqueta);
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function pintar(aviso = "") {
+    const c = leer();
+    dlg.replaceChildren();
+    const cab = document.createElement("div");
+    cab.className = "cab";
+    const h = document.createElement("h2");
+    h.id = "carrito-titulo"; h.textContent = T.carrito;
+    cab.append(h, boton("×", T.cerrar, () => dlg.close(), "cerrar"));
+    dlg.append(cab);
+    const msg = document.createElement("p");
+    msg.className = "nota"; msg.setAttribute("role", "status"); msg.textContent = aviso;
+    if (!c.length) {
+      const p = document.createElement("p"); p.textContent = T.vacio;
+      dlg.append(p, msg);
+      return;
+    }
+    const ul = document.createElement("ul");
+    c.forEach((l, i) => {
+      const li = document.createElement("li");
+      const img = document.createElement("img");
+      img.src = l.img || "/logo.png"; img.alt = ""; img.width = 56; img.height = 70;
+      const txt = document.createElement("div");
+      const a = document.createElement("a"); a.href = l.url; a.textContent = l.nombre;
+      const det = document.createElement("small"); det.textContent = `${T.tipo[l.tipo]} · ${l.t}`;
+      const cant = document.createElement("div"); cant.className = "cant";
+      const n = document.createElement("span"); n.textContent = l.n;
+      const cambiar = (d) => { const cc = leer(); cc[i].n = Math.max(1, Math.min(10, cc[i].n + d)); guardar(cc); pintar(); };
+      cant.append(boton("−", T.menos, () => cambiar(-1)), n, boton("+", T.mas, () => cambiar(1)),
+        boton(T.quitar, null, () => { const cc = leer(); cc.splice(i, 1); guardar(cc); pintar(); }, "quitar"));
+      txt.append(a, det, cant);
+      const pr = document.createElement("strong"); pr.textContent = euros(l.precio * l.n);
+      li.append(img, txt, pr);
+      ul.append(li);
+    });
+    const total = document.createElement("p");
+    total.className = "total";
+    total.innerHTML = `<span>${T.total}</span><strong>${euros(c.reduce((s, l) => s + l.precio * l.n, 0))}</strong>`;
+    const envio = document.createElement("p"); envio.className = "nota"; envio.textContent = T.envio;
+    const pag = boton(T.pagar, null, async () => {
+      baliza("pagar", null);
+      const r = await pagar(leer(), pag, msg);
+      if (!r) return;
+      if ((r.status === 409 || r.status === 400) && Number.isInteger(r.linea)) {
+        const cc = leer(); cc.splice(r.linea, 1); guardar(cc); pintar(T.retirada);
+      } else msg.textContent = T.error;
+    }, "btn");
+    dlg.append(ul, total, envio, pag, msg);
+  }
+
+  function abrir() { pintar(); dlg.showModal(); }
+  if (location.hash === "#carrito") abrir();
+})();
