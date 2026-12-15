@@ -39,4 +39,30 @@ aside h3{font:bold 1.1rem Georgia,serif;margin:0 0 10px}
 .actualizado{font:13px system-ui,sans-serif;color:var(--suave);margin-top:2em}
 footer{border-top:1px solid var(--linea);background:var(--papel);font:14px/1.6 system-ui,sans-serif;color:var(--suave);padding:24px 0}
 footer a{color:var(--suave)}
+form.compra label{display:block;font-weight:600;margin:4px 0 6px}
+form.compra select{width:100%;padding:10px;border:1px solid var(--linea);border-radius:4px;background:#fff;font:15px system-ui,sans-serif;color:var(--tinta)}
+form.compra .precio{font:bold 1.7rem/1.2 Georgia,serif;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+button.btn{width:100%;border:0;cursor:pointer;min-height:46px}button.btn.sec{border:1px solid var(--tinta)}
+button.btn:disabled{opacity:.6;cursor:progress}
+button.btn:focus-visible,form.compra select:focus-visible,dialog.carrito button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+form.compra button.fav{background:none;border:0;color:var(--tinta);font:15px system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+form.compra button.fav[aria-pressed="true"]{color:var(--oro);font-weight:600}
+nav a.fav-enlace{color:var(--tinta)}
+.tarjeta-fav{position:relative}.tarjeta-fav button{position:absolute;top:8px;right:8px;background:var(--papel);border:1px solid var(--linea);border-radius:4px;padding:6px 10px;cursor:pointer;font:13px system-ui,sans-serif;min-height:36px}
+.tarjeta small.desde{color:var(--tinta);font-weight:600}
+nav a.carrito-enlace{color:var(--tinta);font-weight:600}
+dialog.carrito{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid var(--linea);background:var(--papel);color:var(--tinta);padding:20px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.carrito::backdrop{background:rgba(36,31,27,.45)}
+dialog.carrito .cab{display:flex;justify-content:space-between;align-items:center}
+dialog.carrito h2{border:0;margin:0;padding:0;font:bold 1.3rem Georgia,serif}
+dialog.carrito .cerrar{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;cursor:pointer;color:var(--suave)}
+dialog.carrito ul{list-style:none;padding:0;margin:12px 0}
+dialog.carrito li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--linea)}
+dialog.carrito li img{width:56px;height:70px;object-fit:cover;background:#ddd}
+dialog.carrito li a{color:var(--tinta);text-decoration:none;font-weight:600}dialog.carrito li small{display:block;color:var(--suave)}
+dialog.carrito .cant{display:flex;align-items:center;gap:8px;margin-top:6px}
+dialog.carrito .cant button{min-width:36px;height:36px;border:1px solid var(--linea);background:#fff;border-radius:4px;cursor:pointer;font:15px system-ui,sans-serif;color:var(--tinta)}
+dialog.carrito .cant button.quitar{border:0;background:none;color:var(--suave);text-decoration:underline;min-width:0}
+dialog.carrito .total{display:flex;justify-content:space-between;font-size:1.1rem;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){button.btn{transition:opacity .15s ease-out}}
 @media(max-width:860px){.ficha{grid-template-columns:1fr}aside .caja{position:static}h1{font-size:1.7rem}nav a{margin:0 14px 0 0}.lista{columns:1}}
