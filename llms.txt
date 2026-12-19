@@ -90,6 +90,7 @@
 - [The Battle of Alexander at Issus — Albrecht Altdorfer](https://theoldmastersprints.com/en/works/the-battle-of-alexander-at-issus-albrecht-altdorfer/): 1529, Alte Pinakothek, Munich
 - [The Embarkation for Cythera — Jean-Antoine Watteau](https://theoldmastersprints.com/en/works/the-embarkation-for-cythera-jean-antoine-watteau/): 1717, Louvre, Paris
 - [The Tortoise Trainer — Osman Hamdi Bey](https://theoldmastersprints.com/en/works/the-tortoise-trainer-osman-hamdi-bey/): 1906, Pera Museum, Istanbul
+- [The Ghent Altarpiece — Hubert and Jan van Eyck](https://theoldmastersprints.com/en/works/the-ghent-altarpiece-hubert-and-jan-van-eyck/): 1432, St Bavo's Cathedral, Ghent
 
 ## Obras (español)
 
@@ -179,6 +180,7 @@
 - [La batalla de Alejandro en Issos — Albrecht Altdorfer](https://theoldmastersprints.com/es/obras/la-batalla-de-alejandro-en-issos-albrecht-altdorfer/): 1529, Alte Pinakothek, Múnich
 - [Peregrinación a la isla de Citera — Antoine Watteau](https://theoldmastersprints.com/es/obras/peregrinacion-a-la-isla-de-citera-antoine-watteau/): 1717, Museo del Louvre, París
 - [El domador de tortugas — Osman Hamdi Bey](https://theoldmastersprints.com/es/obras/el-domador-de-tortugas-osman-hamdi-bey/): 1906, Museo Pera, Estambul
+- [Políptico de Gante — Hubert y Jan van Eyck](https://theoldmastersprints.com/es/obras/poliptico-de-gante-hubert-y-jan-van-eyck/): 1432, Catedral de San Bavón, Gante
 
 ## Museums
 
