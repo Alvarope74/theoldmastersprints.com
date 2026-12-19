@@ -76,6 +76,8 @@
         nombre: caja.dataset.nombre, url: location.pathname, img: caja.dataset.img };
     };
     sel.addEventListener("change", () => { precio.textContent = euros(linea().precio); msg.textContent = ""; });
+    const pre = new URLSearchParams(location.search).get("v");   // ?v=canvas:95213 from product feeds and ads
+    if (pre && [...sel.options].some((o) => o.value === pre)) { sel.value = pre; precio.textContent = euros(linea().precio); }
     caja.addEventListener("submit", (ev) => ev.preventDefault());
     caja.querySelector('[data-accion="carrito"]').addEventListener("click", () => {
       const l = linea();
