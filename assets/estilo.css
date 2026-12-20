@@ -65,4 +65,13 @@ dialog.carrito .cant button{min-width:36px;height:36px;border:1px solid var(--li
 dialog.carrito .cant button.quitar{border:0;background:none;color:var(--suave);text-decoration:underline;min-width:0}
 dialog.carrito .total{display:flex;justify-content:space-between;font-size:1.1rem;margin:12px 0 4px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){button.btn{transition:opacity .15s ease-out}}
-@media(max-width:860px){.ficha{grid-template-columns:1fr}aside .caja{position:static}h1{font-size:1.7rem}nav a{margin:0 14px 0 0}.lista{columns:1}}
+.ir-compra,.barra-compra{display:none}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.barra-compra{transition:transform .2s ease-out,visibility .2s}}
+@media(max-width:860px){.ir-compra{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 24px;padding:12px 14px;min-height:48px;border:1px solid var(--tinta);border-radius:4px;background:var(--papel);color:var(--tinta);text-decoration:none;font:600 15px/1.35 system-ui,sans-serif}
+.ir-compra small,.barra-compra small{display:block;font-weight:400;font-size:13px;color:var(--suave)}.ir-compra strong{white-space:nowrap}
+.barra-compra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--papel);border-top:1px solid var(--linea);box-shadow:0 -4px 16px rgba(36,31,27,.08);font:15px/1.3 system-ui,sans-serif}
+.barra-compra .btn{margin:0;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.barra-compra.oculta{transform:translateY(110%);visibility:hidden}
+body:has(.barra-compra){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+#comprar{scroll-margin-top:12px}#comprar:focus{outline:none}
+.ficha{grid-template-columns:1fr}aside .caja{position:static}h1{font-size:1.7rem}nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-bottom:6px}nav a{margin:0;padding:10px 0}nav a.idioma{padding:3px 8px}.lista{columns:1}}

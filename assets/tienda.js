@@ -40,6 +40,14 @@
   }
   baliza("vista");
 
+  // ---- mobile shortcut to the buy box: the bottom bar hides while the box itself is on screen
+  const barra = document.querySelector("[data-barra-compra]");
+  const cajaCompra = document.querySelector("#comprar .caja");
+  if (barra && cajaCompra && "IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => barra.classList.toggle("oculta", en.isIntersecting), { threshold: 0.15 }).observe(cajaCompra);
+  }
+  for (const a of document.querySelectorAll("[data-ir-compra]")) a.addEventListener("click", () => baliza("ir_compra"));
+
   // ---- favourites (this browser only)
   const FAV = "tomp-favoritos";
   const favoritos = () => { try { const f = JSON.parse(localStorage.getItem(FAV) || "[]"); return Array.isArray(f) ? f : []; } catch { return []; } };
