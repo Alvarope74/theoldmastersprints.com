@@ -10,13 +10,13 @@
       error: "No se ha podido iniciar el pago. Inténtalo de nuevo en unos minutos.",
       retirada: "Uno de los tamaños ya no está disponible y lo hemos quitado del carrito. Revísalo y vuelve a pagar.",
       agotado: "Este tamaño ya no está disponible. Recarga la página para ver los actuales.",
-      envio: "Envío gratis a la UE · IVA incluido", tipo: { poster: "Lámina", canvas: "Lienzo" }, menos: "Uno menos", mas: "Uno más" },
+      envio: "Envío gratis a la UE · IVA incluido", tipo: { poster: "Lámina", framed: "Enmarcada", canvas: "Lienzo" }, menos: "Uno menos", mas: "Uno más" },
     en: { carrito: "Cart", vacio: "Your cart is empty.", total: "Total", pagar: "Checkout", quitar: "Remove",
       cerrar: "Close", anadido: "Added to cart.", ver: "View cart", cargando: "Opening secure checkout…",
       error: "Checkout could not be started. Please try again in a few minutes.",
       retirada: "One of the sizes is no longer available and was removed from your cart. Please check it and try again.",
       agotado: "This size is no longer available. Reload the page to see the current ones.",
-      envio: "Free EU shipping · VAT included", tipo: { poster: "Print", canvas: "Canvas" }, menos: "One fewer", mas: "One more" },
+      envio: "Free EU shipping · VAT included", tipo: { poster: "Print", framed: "Framed", canvas: "Canvas" }, menos: "One fewer", mas: "One more" },
   }[lang];
   const CLAVE = "tomp-carrito";
   const fmt = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-IE", { style: "currency", currency: "EUR" });
