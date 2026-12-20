@@ -91,6 +91,7 @@
 - [The Embarkation for Cythera — Jean-Antoine Watteau](https://theoldmastersprints.com/en/works/the-embarkation-for-cythera-jean-antoine-watteau/): 1717, Louvre, Paris
 - [The Tortoise Trainer — Osman Hamdi Bey](https://theoldmastersprints.com/en/works/the-tortoise-trainer-osman-hamdi-bey/): 1906, Pera Museum, Istanbul
 - [The Ghent Altarpiece — Hubert and Jan van Eyck](https://theoldmastersprints.com/en/works/the-ghent-altarpiece-hubert-and-jan-van-eyck/): 1432, St Bavo's Cathedral, Ghent
+- [The Peasant Wedding — Pieter Brueghel the Elder](https://theoldmastersprints.com/en/works/the-peasant-wedding-pieter-brueghel-the-elder/): c. 1567–1568, Kunsthistorisches Museum, Vienna
 
 ## Obras (español)
 
@@ -181,6 +182,7 @@
 - [Peregrinación a la isla de Citera — Antoine Watteau](https://theoldmastersprints.com/es/obras/peregrinacion-a-la-isla-de-citera-antoine-watteau/): 1717, Museo del Louvre, París
 - [El domador de tortugas — Osman Hamdi Bey](https://theoldmastersprints.com/es/obras/el-domador-de-tortugas-osman-hamdi-bey/): 1906, Museo Pera, Estambul
 - [Políptico de Gante — Hubert y Jan van Eyck](https://theoldmastersprints.com/es/obras/poliptico-de-gante-hubert-y-jan-van-eyck/): 1432, Catedral de San Bavón, Gante
+- [La boda campesina — Pieter Brueghel el Viejo](https://theoldmastersprints.com/es/obras/la-boda-campesina-pieter-brueghel-el-viejo/): h. 1567–1568, Museo de Historia del Arte, Viena
 
 ## Museums
 
