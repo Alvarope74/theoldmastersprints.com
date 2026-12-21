@@ -1,3 +1,5 @@
+.aviso{font-size:15px;border-left:3px solid var(--oro);padding:4px 0 4px 12px;margin:14px 0}
+.ambientes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.ambientes figure{margin:0}.ambientes img{width:100%;height:auto;border-radius:4px}
 :root{--crema:#f6f1e6;--papel:#fffdf8;--tinta:#241f1b;--suave:#6e645a;--oro:#96703a;--linea:#e3d9c6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--crema);color:var(--tinta);font:18px/1.65 Georgia,'Times New Roman',serif}
