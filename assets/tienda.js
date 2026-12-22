@@ -10,13 +10,17 @@
       error: "No se ha podido iniciar el pago. Inténtalo de nuevo en unos minutos.",
       retirada: "Uno de los tamaños ya no está disponible y lo hemos quitado del carrito. Revísalo y vuelve a pagar.",
       agotado: "Este tamaño ya no está disponible. Recarga la página para ver los actuales.",
-      envio: "Envío gratis a la UE · IVA incluido", tipo: { poster: "Lámina", framed: "Enmarcada", canvas: "Lienzo" }, menos: "Uno menos", mas: "Uno más" },
+      envio: "Envío gratis a la UE · IVA incluido", envioUS: "Envío gratis a EE. UU.", envioAmbos: "Envío gratis a la UE y EE. UU.",
+      mezcla: "Tu carrito ya tiene productos para otro destino (UE o EE. UU.). Un pedido solo puede ir a uno: paga o vacía el carrito primero.",
+      tipo: { poster: "Lámina", framed: "Enmarcada", canvas: "Lienzo", poster_us: "Lámina (EE. UU.)", framed_us: "Enmarcada (EE. UU.)" }, menos: "Uno menos", mas: "Uno más" },
     en: { carrito: "Cart", vacio: "Your cart is empty.", total: "Total", pagar: "Checkout", quitar: "Remove",
       cerrar: "Close", anadido: "Added to cart.", ver: "View cart", cargando: "Opening secure checkout…",
       error: "Checkout could not be started. Please try again in a few minutes.",
       retirada: "One of the sizes is no longer available and was removed from your cart. Please check it and try again.",
       agotado: "This size is no longer available. Reload the page to see the current ones.",
-      envio: "Free EU shipping · VAT included", tipo: { poster: "Print", framed: "Framed", canvas: "Canvas" }, menos: "One fewer", mas: "One more" },
+      envio: "Free EU shipping · VAT included", envioUS: "Free US shipping", envioAmbos: "Free shipping to the EU and the US",
+      mezcla: "Your cart already has items for another destination (EU or US). One order can only go to one: check out or empty the cart first.",
+      tipo: { poster: "Print", framed: "Framed", canvas: "Canvas", poster_us: "Print (US)", framed_us: "Framed (US)" }, menos: "One fewer", mas: "One more" },
   }[lang];
   const CLAVE = "tomp-carrito";
   const fmt = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-IE", { style: "currency", currency: "EUR" });
@@ -26,6 +30,17 @@
   };
   const guardar = (c) => { localStorage.setItem(CLAVE, JSON.stringify(c.slice(0, 20))); contador(); };
   const igual = (a, b) => a.obra === b.obra && a.tipo === b.tipo && a.v === b.v;
+  // Delivery zone of each type (same rule as the checkout Worker): EU prints/framed, US-made prints/framed, canvas both.
+  const ZONA = { poster: "ue", framed: "ue", poster_us: "us", framed_us: "us", canvas: "ambas" };
+  const zonaCarrito = (c) => c.some((l) => ZONA[l.tipo] === "us") ? "us" : c.some((l) => ZONA[l.tipo] === "ue") ? "ue" : "ambas";
+  const choca = (c, l) => { const z = zonaCarrito(c), y = ZONA[l.tipo]; return z !== "ambas" && y !== "ambas" && z !== y; };
+  const DESTINO = "tomp-destino";
+  const enEEUU = () => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      return /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Yakutat|Adak|Metlakatla|Menominee|Indiana\/|Kentucky\/|North_Dakota\/)|^Pacific\/Honolulu$/.test(tz);
+    } catch { return false; }
+  };
 
   if (document.querySelector("[data-vaciar-carrito]")) localStorage.removeItem(CLAVE);
 
@@ -88,12 +103,32 @@
         nombre: caja.dataset.nombre, url: location.pathname, img: caja.dataset.img };
     };
     sel.addEventListener("change", () => { precio.textContent = euros(linea().precio); msg.textContent = ""; });
+    // ---- delivery zone (only on works that also have US-made prints): shows that zone's formats and note
+    const radios = [...caja.querySelectorAll('fieldset.destino input[type="radio"]')];
+    const grupos = [...sel.querySelectorAll("optgroup")];   // removed and re-added: iOS Safari ignores hidden optgroups
+    const zonar = (z) => {
+      const antes = sel.value;
+      sel.replaceChildren(...grupos.filter((g) => !g.dataset.zona || g.dataset.zona === "ambas" || g.dataset.zona === z));
+      for (const g of grupos) { g.hidden = false; g.disabled = false; }
+      if ([...sel.options].some((o) => o.value === antes)) sel.value = antes; else sel.selectedIndex = 0;
+      for (const n of caja.querySelectorAll("[data-nota-zona]")) n.hidden = n.dataset.notaZona !== z;
+      for (const r of radios) r.checked = r.value === z;
+      precio.textContent = euros(linea().precio);
+      msg.textContent = "";
+    };
     const pre = new URLSearchParams(location.search).get("v");   // ?v=canvas:95213 from product feeds and ads
-    if (pre && [...sel.options].some((o) => o.value === pre)) { sel.value = pre; precio.textContent = euros(linea().precio); }
+    const opPre = pre && grupos.flatMap((g) => [...g.children]).find((o) => o.value === pre);
+    if (radios.length) {
+      const zPre = opPre?.parentElement?.dataset.zona;
+      zonar(zPre && zPre !== "ambas" ? zPre : localStorage.getItem(DESTINO) || (enEEUU() ? "us" : "ue"));
+      for (const r of radios) r.addEventListener("change", () => { localStorage.setItem(DESTINO, r.value); zonar(r.value); baliza("destino_" + r.value); });
+    }
+    if (opPre) { sel.value = pre; precio.textContent = euros(linea().precio); }
     caja.addEventListener("submit", (ev) => ev.preventDefault());
     caja.querySelector('[data-accion="carrito"]').addEventListener("click", () => {
       const l = linea();
       const c = leer();
+      if (choca(c, l)) { msg.textContent = T.mezcla; return; }
       const x = c.find((y) => igual(y, l));
       if (x) x.n = Math.min(10, x.n + 1); else c.push(l);
       guardar(c);
@@ -226,7 +261,8 @@
     const total = document.createElement("p");
     total.className = "total";
     total.innerHTML = `<span>${T.total}</span><strong>${euros(c.reduce((s, l) => s + l.precio * l.n, 0))}</strong>`;
-    const envio = document.createElement("p"); envio.className = "nota"; envio.textContent = T.envio;
+    const envio = document.createElement("p"); envio.className = "nota";
+    envio.textContent = { ue: T.envio, us: T.envioUS, ambas: T.envioAmbos }[zonaCarrito(c)];
     const pag = boton(T.pagar, null, async () => {
       baliza("pagar", null);
       const r = await pagar(leer(), pag, msg);
