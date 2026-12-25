@@ -46,7 +46,9 @@
 
   // ---- cookieless statistics: one beacon per page view and per shop action (see the privacy notice)
   const obraPagina = document.querySelector("form.compra")?.dataset.obra;
-  const utm = new URLSearchParams(location.search).get("utm_source") || "";
+  const qs = new URLSearchParams(location.search);
+  // srsltid: Merchant Center auto-tagging, added only to clicks from Google's product listings (Shopping, Images, Search)
+  const utm = qs.get("utm_source") || (qs.has("srsltid") ? "google_shopping" : "");
   const yo = new URLSearchParams(location.search).get("yo");   // owner: ?yo=1 stops counting this browser, ?yo=0 resumes
   if (yo === "1") localStorage.setItem("tomp_yo", "1");
   if (yo === "0") localStorage.removeItem("tomp_yo");
