@@ -53,6 +53,7 @@ form.version label.check input,form.novedades label.check input{margin-top:4px;w
 form.novedades{display:grid;gap:4px;margin:0 0 18px;max-width:520px}
 form.novedades .fila{display:flex;gap:8px;align-items:stretch}form.novedades .fila input{flex:1;min-width:0}form.novedades .fila .btn{width:auto;flex:none;margin:0;padding:10px 18px}
 .versiones{margin-bottom:8px}
+.versiones .tarjeta small{display:block;padding:0 12px 12px;color:var(--suave);font:13px/1.4 system-ui,sans-serif}
 form.compra label{display:block;font-weight:600;margin:4px 0 6px}
 form.compra fieldset.destino{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:0 18px}
 form.compra fieldset.destino legend{font-weight:600;padding:0;margin-bottom:2px;width:100%}
