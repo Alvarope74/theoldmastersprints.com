@@ -41,6 +41,18 @@ aside h3{font:bold 1.1rem Georgia,serif;margin:0 0 10px}
 .actualizado{font:13px system-ui,sans-serif;color:var(--suave);margin-top:2em}
 footer{border-top:1px solid var(--linea);background:var(--papel);font:14px/1.6 system-ui,sans-serif;color:var(--suave);padding:24px 0}
 footer a{color:var(--suave)}
+.oculto{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+section.pide{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:20px 22px;margin:34px 0}
+section.pide h2{margin-top:0}
+form.version,form.novedades{font:15px/1.5 system-ui,sans-serif;max-width:640px}
+form.version label{display:block;font-weight:600;margin:14px 0 6px}
+form.version textarea,form.version input[type=email],form.novedades input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:#fff;font:inherit;color:var(--tinta)}
+form.version textarea{min-height:110px;resize:vertical}
+form.version label.check,form.novedades label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+form.version label.check input,form.novedades label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+form.novedades{display:grid;gap:4px;margin:0 0 18px;max-width:520px}
+form.novedades .fila{display:flex;gap:8px;align-items:stretch}form.novedades .fila input{flex:1;min-width:0}form.novedades .fila .btn{width:auto;flex:none;margin:0;padding:10px 18px}
+.versiones{margin-bottom:8px}
 form.compra label{display:block;font-weight:600;margin:4px 0 6px}
 form.compra fieldset.destino{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:0 18px}
 form.compra fieldset.destino legend{font-weight:600;padding:0;margin-bottom:2px;width:100%}

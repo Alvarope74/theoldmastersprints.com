@@ -278,4 +278,33 @@
 
   function abrir() { pintar(); dlg.showModal(); }
   if (location.hash === "#carrito") abrir();
+
+  // «Pide tu versión» and newsletter forms -> Worker /version and /novedades
+  const F = {
+    es: { version: "Recibido. Te escribiremos con la vista previa en unos días.", novedades: "¡Listo! Te avisaremos de las novedades.",
+      limite: "Has enviado varias peticiones hoy; inténtalo mañana.", fallo: "No se ha podido enviar. Inténtalo de nuevo.", enviando: "Enviando…" },
+    en: { version: "Received. We will email you the preview within a few days.", novedades: "Done! We will keep you posted.",
+      limite: "You have sent several requests today; please try again tomorrow.", fallo: "It could not be sent. Please try again.", enviando: "Sending…" },
+  }[lang];
+  for (const form of document.querySelectorAll("form.version, form.novedades")) {
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const esVersion = form.classList.contains("version");
+      const msg = form.querySelector("[data-msg]");
+      const btn = form.querySelector('button[type="submit"]');
+      const val = (n) => form.elements[n]?.value ?? "";
+      const marcado = (n) => !!form.elements[n]?.checked;
+      const cuerpo = { lang, email: val("email"), privacidad: marcado("privacidad"), web: val("web"), origen: location.pathname,
+        consentimiento: (form.querySelector("[data-consentimiento]")?.textContent ?? "").trim().slice(0, 300) };
+      if (esVersion) Object.assign(cuerpo, { obra: form.dataset.obra, texto: val("texto"), publica: marcado("publica"), novedades: marcado("novedades") });
+      btn.disabled = true; msg.textContent = F.enviando;
+      try {
+        const r = await fetch(`${API}/${esVersion ? "version" : "novedades"}`, {
+          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) });
+        if (r.ok) { msg.textContent = esVersion ? F.version : F.novedades; form.reset(); }
+        else msg.textContent = r.status === 429 ? F.limite : F.fallo;
+      } catch { msg.textContent = F.fallo; }
+      btn.disabled = false;
+    });
+  }
 })();
