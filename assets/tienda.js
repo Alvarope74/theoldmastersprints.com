@@ -301,7 +301,19 @@
       try {
         const r = await fetch(`${API}/${esVersion ? "version" : "novedades"}`, {
           method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) });
-        if (r.ok) { msg.textContent = esVersion ? F.version : F.novedades; form.reset(); }
+        if (r.ok) {
+          // email the owner (Web3Forms, client-side only on the free plan); the request is already stored, so a failure here is silent
+          const aviso = document.querySelector('meta[name="tomp-aviso"]')?.content;
+          if (esVersion && aviso) {
+            const d = await r.clone().json().catch(() => ({}));
+            fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" },
+              body: JSON.stringify({ access_key: aviso, subject: `Nueva petición de versión: ${document.title.split(" | ")[0].slice(0, 80)}`,
+                from_name: "TheOldMastersPrints web", replyto: cuerpo.email, email: cuerpo.email, obra: cuerpo.obra, peticion: cuerpo.texto,
+                publica: cuerpo.publica ? "sí (sin suplemento)" : "no, privada (+15 €)", novedades: cuerpo.novedades ? "sí" : "no",
+                id: d.id || "", pagina: location.href, siguiente_paso: `python tienda/versiones.py preparar ${d.id || "<id>"}` }) }).catch(() => {});
+          }
+          msg.textContent = esVersion ? F.version : F.novedades; form.reset();
+        }
         else msg.textContent = r.status === 429 ? F.limite : F.fallo;
       } catch { msg.textContent = F.fallo; }
       btn.disabled = false;
