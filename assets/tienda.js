@@ -319,4 +319,78 @@
       btn.disabled = false;
     });
   }
+
+  // Review form (/es/opinar/?t=…, /en/review/?t=…): one-time link from the review-request email
+  const caja = document.querySelector("[data-opinar]");
+  if (caja && API) {
+    const O = {
+      es: { cargando: "Cargando tu pedido…", enlace: "Este enlace no es válido. Comprueba que lo has copiado entero del correo.",
+        usado: "Ya hemos recibido tu opinión con este enlace. ¡Gracias!", puntua: "Puntúa esta obra", estrella: (n) => `${n} ${n === 1 ? "estrella" : "estrellas"}`,
+        comentario: "Comentario (opcional)", firma: "Nombre con el que firmas", enviar: "Enviar opinión", falta: "Puntúa cada obra con al menos una estrella.",
+        gracias: "¡Gracias! Tu opinión se publicará en la web en unos días.", fallo: "No se ha podido enviar. Inténtalo de nuevo.", enviando: "Enviando…" },
+      en: { cargando: "Loading your order…", enlace: "This link is not valid. Check you copied all of it from the email.",
+        usado: "We have already received your review with this link. Thank you!", puntua: "Rate this painting", estrella: (n) => `${n} ${n === 1 ? "star" : "stars"}`,
+        comentario: "Comment (optional)", firma: "Name to sign with", enviar: "Send review", falta: "Please rate each painting with at least one star.",
+        gracias: "Thank you! Your review will appear on the website in a few days.", fallo: "It could not be sent. Please try again.", enviando: "Sending…" },
+    }[lang];
+    const t = new URLSearchParams(location.search).get("t") || "";
+    const aviso = (txt) => { caja.innerHTML = ""; const p = document.createElement("p"); p.className = "lead"; p.textContent = txt; caja.append(p); };
+    const el = (tag, props = {}, ...hijos) => { const n = Object.assign(document.createElement(tag), props); n.append(...hijos); return n; };
+    aviso(O.cargando);
+    fetch(`${API}/opinion?t=${encodeURIComponent(t)}`).then(async (r) => {
+      if (r.status === 410) return aviso(O.usado);
+      if (!r.ok) return aviso(O.enlace);
+      const d = await r.json();
+      const form = el("form", { className: "opinar" });
+      d.obras.forEach((o, i) => {
+        const estrellas = el("div", { className: "estrellas", role: "radiogroup" });
+        estrellas.setAttribute("aria-label", O.puntua);
+        for (let n = 5; n >= 1; n--) {   // reversed for the CSS hover trick; flex-direction:row-reverse shows 1..5
+          const id = `o${i}-${n}`;
+          estrellas.append(el("input", { type: "radio", name: `p${i}`, value: String(n), id }),
+            el("label", { htmlFor: id, title: O.estrella(n), textContent: "★" }));
+          estrellas.lastChild.setAttribute("aria-label", O.estrella(n));
+        }
+        form.append(el("fieldset", { className: "puntua" }, el("legend", { textContent: o.nombre }), estrellas,
+          el("label", { htmlFor: `c${i}`, className: "oculto", textContent: O.comentario }),
+          el("textarea", { id: `c${i}`, name: `c${i}`, maxLength: 1500, placeholder: O.comentario })));
+      });
+      const firma = el("input", { type: "text", id: "op-firma", name: "firma", maxLength: 60, value: d.firma || "", autocomplete: "name" });
+      const msg = el("p", { className: "nota", role: "status" });
+      msg.setAttribute("aria-live", "polite");
+      const btn = el("button", { type: "submit", className: "btn", textContent: O.enviar });
+      form.append(el("label", { htmlFor: "op-firma", textContent: O.firma }), firma, el("p", {}, btn), msg);
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const valoraciones = d.obras.map((o, i) => ({ obra: o.obra, puntuacion: Number(form.elements[`p${i}`].value || 0), texto: form.elements[`c${i}`].value }));
+        if (valoraciones.some((v) => !v.puntuacion)) { msg.textContent = O.falta; return; }
+        btn.disabled = true; msg.textContent = O.enviando;
+        try {
+          const r = await fetch(`${API}/opinion`, { method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ t, firma: firma.value, valoraciones }) });
+          if (r.ok) return aviso(O.gracias);
+          if (r.status === 410) return aviso(O.usado);
+          msg.textContent = O.fallo;
+        } catch { msg.textContent = O.fallo; }
+        btn.disabled = false;
+      });
+      caja.innerHTML = ""; caja.append(form);
+    }).catch(() => aviso(O.fallo));
+  }
+
+  // Google Customer Reviews opt-in on the thank-you page (only when web/google_reviews.txt holds a Merchant Center id)
+  const gcr = document.querySelector('meta[name="tomp-gcr"]')?.content;
+  const sesion = new URLSearchParams(location.search).get("s");
+  if (gcr && sesion && API) {
+    fetch(`${API}/pedido-info?s=${encodeURIComponent(sesion)}`).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d || !d.email) return;
+      window.renderOptIn = () => window.gapi.load("surveyoptin", () => window.gapi.surveyoptin.render({
+        merchant_id: Number(gcr), order_id: d.pedido, email: d.email, delivery_country: d.pais,
+        estimated_delivery_date: d.entrega, opt_in_style: "CENTER_DIALOG" }));
+      window.___gcfg = { lang };
+      const sc = document.createElement("script");
+      sc.src = "https://apis.google.com/js/platform.js?onload=renderOptIn"; sc.async = true; sc.defer = true;
+      document.head.append(sc);
+    }).catch(() => {});
+  }
 })();

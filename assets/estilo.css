@@ -44,6 +44,16 @@ footer a{color:var(--suave)}
 .oculto{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 section.pide{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:20px 22px;margin:34px 0}
 section.pide h2{margin-top:0}
+section.opiniones ul{list-style:none;padding:0;margin:12px 0}section.opiniones li{border-top:1px solid var(--linea);padding:12px 0}
+section.opiniones li p{margin:6px 0}.estrellas-fijas{color:#a8741a;letter-spacing:1px}p.media{font-size:17px}
+.opinion .quien{font-size:13px;color:var(--suave)}
+fieldset.puntua{border:1px solid var(--linea);border-radius:6px;padding:14px 16px;margin:0 0 16px}fieldset.puntua legend{font-weight:bold;padding:0 6px}
+.estrellas{display:inline-flex;flex-direction:row-reverse;gap:2px}.estrellas input{position:absolute;opacity:0;width:1px;height:1px}
+.estrellas label{font-size:32px;line-height:1;color:#cfc6b4;cursor:pointer;padding:2px}
+.estrellas input:checked~label,.estrellas label:hover,.estrellas label:hover~label{color:#a8741a}
+.estrellas input:focus-visible+label{outline:2px solid var(--tinta);outline-offset:2px}
+form.opinar textarea,form.opinar input[type=text]{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--linea);border-radius:4px;font:inherit}
+form.opinar textarea{min-height:90px;margin-top:8px}
 form.version,form.novedades{font:15px/1.5 system-ui,sans-serif;max-width:640px}
 form.version label{display:block;font-weight:600;margin:14px 0 6px}
 form.version textarea,form.version input[type=email],form.novedades input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:#fff;font:inherit;color:var(--tinta)}
