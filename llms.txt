@@ -101,6 +101,7 @@
 - [Research — Joaquín Sorolla](https://theoldmastersprints.com/en/works/research-joaquin-sorolla/): 1897, Museo Sorolla, Madrid
 - [The Magpie on the Gallows — Pieter Brueghel the Elder](https://theoldmastersprints.com/en/works/the-magpie-on-the-gallows-pieter-brueghel-the-elder/): 1568, Hessisches Landesmuseum, Darmstadt
 - [Temptation of Saint Anthony — Hieronymus Bosch](https://theoldmastersprints.com/en/works/temptation-of-saint-anthony-hieronymus-bosch/): c. 1501, National Museum of Ancient Art, Lisbon
+- [Madonna with Canon Joris van der Paele — Jan van Eyck](https://theoldmastersprints.com/en/works/madonna-with-canon-joris-van-der-paele-jan-van-eyck/): 1434-1436, Groeningemuseum, Bruges
 
 ## Obras (español)
 
@@ -201,6 +202,7 @@
 - [Una investigación — Joaquín Sorolla](https://theoldmastersprints.com/es/obras/una-investigacion-joaquin-sorolla/): 1897, Museo Sorolla, Madrid
 - [La urraca sobre el cadalso — Pieter Brueghel el Viejo](https://theoldmastersprints.com/es/obras/la-urraca-sobre-el-cadalso-pieter-brueghel-el-viejo/): 1568, Hessisches Landesmuseum, Darmstadt
 - [Tríptico de las Tentaciones de san Antonio — El Bosco](https://theoldmastersprints.com/es/obras/triptico-de-las-tentaciones-de-san-antonio-el-bosco/): h. 1501, Museo Nacional de Arte Antiguo, Lisboa
+- [La Virgen del canónigo Van der Paele — Jan van Eyck](https://theoldmastersprints.com/es/obras/la-virgen-del-canonigo-van-der-paele-jan-van-eyck/): 1434-1436, Museo Groeninge, Brujas
 
 ## Museums
 
