@@ -48,7 +48,10 @@
   const obraPagina = document.querySelector("form.compra")?.dataset.obra;
   const qs = new URLSearchParams(location.search);
   // srsltid: Merchant Center auto-tagging, added only to clicks from Google's product listings (Shopping, Images, Search)
-  const utm = qs.get("utm_source") || (qs.has("srsltid") ? "google_shopping" : "");
+  // gclid/gbraid/wbraid: Google Ads auto-tagging; utm_medium cpc/demandgen: our own ad links. Only the label is kept, never the id.
+  const deAnuncio = ["gclid", "gbraid", "wbraid"].some((k) => qs.has(k)) ||
+    (qs.get("utm_source") === "google" && /^(cpc|demandgen|paid)$/.test(qs.get("utm_medium") || ""));
+  const utm = deAnuncio ? "google_ads" : qs.get("utm_source") || (qs.has("srsltid") ? "google_shopping" : "");
   const yo = new URLSearchParams(location.search).get("yo");   // owner: ?yo=1 stops counting this browser, ?yo=0 resumes
   if (yo === "1") localStorage.setItem("tomp_yo", "1");
   if (yo === "0") localStorage.removeItem("tomp_yo");
@@ -60,6 +63,18 @@
     } catch { /* statistics never get in the way */ }
   }
   baliza("vista");
+  // "stays": 15 s with the page visible, or half the page scrolled; sent once per page view
+  let leido = false, visible = 0, ultimo = document.visibilityState === "visible" ? Date.now() : 0;
+  const marcarLeido = () => { if (!leido) { leido = true; baliza("lee"); } };
+  const reloj = setInterval(() => {
+    if (leido) return clearInterval(reloj);
+    if (document.visibilityState === "visible") { const ahora = Date.now(); if (ultimo) visible += ahora - ultimo; ultimo = ahora; } else ultimo = 0;
+    if (visible >= 15000) marcarLeido();
+  }, 1000);
+  addEventListener("scroll", () => {
+    const alto = document.documentElement.scrollHeight - innerHeight;
+    if (alto > 0 && scrollY / alto >= 0.5) marcarLeido();
+  }, { passive: true });
 
   // ---- mobile shortcut to the buy box: the bottom bar hides while the box itself is on screen
   const barra = document.querySelector("[data-barra-compra]");
@@ -312,6 +327,7 @@
                 publica: cuerpo.publica ? "sí (sin suplemento)" : "no, privada (+15 €)", novedades: cuerpo.novedades ? "sí" : "no",
                 id: d.id || "", pagina: location.href, siguiente_paso: `python tienda/versiones.py preparar ${d.id || "<id>"}` }) }).catch(() => {});
           }
+          if (esVersion) baliza("pide_version", cuerpo.obra);
           msg.textContent = esVersion ? F.version : F.novedades; form.reset();
         }
         else msg.textContent = r.status === 429 ? F.limite : F.fallo;
